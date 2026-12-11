@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolfzito's Bio – Wolfzito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --caixa: rgba(30, 22, 62, 0.72);
+    --caixa-hover: rgba(48, 36, 92, 0.85);
+    --texto: #f6f1ff;
+    --texto-suave: #cbc3ec;
+    --destaque: #ffb454;
+    --rosa: #ffc9d9;
+    --linha: rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: #2d2866; }
+  body {
+    margin: 0;
+    color: var(--texto);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  #fundo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+  main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 56px 20px 110px; }
+
+  header { margin-bottom: 28px; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 800; line-height: 1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--texto-suave); max-width: 46ch; }
+
+  .categoria { margin-bottom: 44px; }
+  .categoria > h2 { font-size: 1.7rem; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .cat-desc { margin: 0 0 16px; color: var(--texto-suave); max-width: 60ch; }
+  .subcategoria { margin-top: 26px; }
+  .subcategoria > h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 4px; color: var(--rosa); }
+  .sub-desc { margin: 0 0 12px; color: var(--texto-suave); font-size: .95rem; }
+
+  .logo { display: block; max-width: 100%; height: auto; max-height: 56px; object-fit: contain; }
+  .categoria > h2 .logo { max-height: 72px; }
+  .subcategoria > h3 .logo { max-height: 40px; }
+
+  .notas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nota {
+    font-size: .85rem; color: var(--rosa); background: rgba(255,201,217,.16);
+    border: 1px solid rgba(255,201,217,.35); border-radius: 999px; padding: 2px 12px;
+  }
+  .nota.expirada { color: #ffb3b3; background: rgba(255,120,120,.15); border-color: rgba(255,120,120,.4); }
+  .caixa.expirada { opacity: .65; }
+
+  .grelha { display: grid; gap: 14px; margin-top: 12px; }
+
+  .caixa {
+    background: var(--caixa);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid var(--linha);
+    border-left: 6px solid var(--cor, var(--destaque));
+    border-radius: 14px;
+    padding: 20px 22px 18px;
+    display: grid; gap: 8px;
+  }
+  .caixa h4 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+  .caixa p { margin: 0; color: var(--texto-suave); max-width: 60ch; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+
+  .botao-link {
+    background: var(--cor, var(--destaque)); color: #1d1233; text-decoration: none; font-weight: 600;
+    padding: 10px 18px; border-radius: 999px; transition: transform .15s ease;
+  }
+  .botao-link:hover { transform: translateY(-2px); }
+  .codigo {
+    font: inherit; color: var(--texto); background: transparent;
+    border: 1px dashed var(--texto-suave); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+  }
+  .codigo:hover { background: var(--caixa-hover); }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .vazio { color: var(--texto-suave); border: 1px dashed var(--linha); border-radius: 14px; padding: 24px; background: var(--caixa); }
+  .acoes-topo { margin-top: 18px; }
+  .btn-discord {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #5865f2; color: #fff; text-decoration: none; font-weight: 600;
+    padding: 10px 18px; border-radius: 999px; transition: transform .15s ease;
+  }
+  .btn-discord:hover { transform: translateY(-2px); }
+
+  .rodape { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linha); color: var(--texto-suave); font-size: .9rem; display: grid; gap: 12px; }
+  .rodape p { margin: 0; max-width: 70ch; }
+  .sociais { display: flex; flex-wrap: wrap; gap: 10px; }
+  .social {
+    color: var(--texto); text-decoration: none; font-weight: 600;
+    border: 1px solid var(--linha); background: rgba(255,255,255,.06);
+    border-radius: 999px; padding: 8px 16px; transition: background .15s ease;
+  }
+  a.social:hover { background: rgba(255,255,255,.16); }
+  .social.sem-link {
+    position: relative; cursor: not-allowed;
+    color: var(--texto-suave); background: rgba(255,255,255,.03); border-style: dashed;
+    text-decoration: line-through; text-decoration-thickness: 2px;
+  }
+  .social.sem-link::after {
+    content: "Em Breve";
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    font-size: .66rem; font-weight: 800; letter-spacing: .03em; white-space: nowrap;
+    color: #ff9494; text-decoration: none;
+    text-shadow: 0 0 3px #1e163e, 0 0 6px #1e163e, 0 0 10px #1e163e;
+    opacity: 1; pointer-events: none;
+  }
+  .rodape .direitos { font-size: .85rem; }
+
+  @media (prefers-reduced-motion: reduce) { .botao-link, .btn-discord, .social { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="fundo" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1>Wolfzito's Bio</h1>
+    <p>As marcas com quem trabalho. Usa os links e códigos abaixo para apoiares o canal.</p>
+    <div class="acoes-topo" id="discord-topo"></div>
+  </header>
+
+  <div id="conteudo"></div>
+
+  <footer class="rodape">
+    <div id="discord-rodape"></div>
+    <div class="sociais" id="sociais" aria-label="Redes sociais"></div>
+    <p>Alguns links podem dar-me uma pequena comissão, sem custo extra para ti.</p>
+    <p class="direitos" id="direitos"></p>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   1) AJUSTES RÁPIDOS
+   ===================================================================== */
+const CONFIG = {
+  petalas: 1,      // quantidade de pétalas (0.5 = metade, 2 = o dobro)
+  vento: 1,        // força do vento (0 = sem vento, 2 = muito forte)
+  raioRato: 70,    // tamanho da "bolha" do rato que empurra as pétalas
+  arvore: true     // false = esconde os ramos de sakura
+};
+
+/* Dados do site (cabeçalho, rodapé e direitos autorais) */
+const SITE = {
+  autor: "Wolfzito",                              // nome que aparece nos direitos autorais
+  discordNome: "Wolfzito",                     // nome do teu Discord
+  discordLink: "https://discord.gg/TZ3jkkPV2h",   // convite do Discord
+
+  /* Redes sociais (aparecem só no rodapé). Cola o link em "link".
+     Sem link, o botão aparece riscado com a marca "Indisponível". */
+  sociais: [
+    { nome: "Instagram", link: "https://www.instagram.com/wolfzito_vr/" },
+    { nome: "TikTok",    link: "https://www.tiktok.com/@wolfzito_" },
+    { nome: "YouTube",   link: "" },
+    { nome: "Twitter",   link: "" }
+  ]
+};
+
+/* =====================================================================
+   2) OS TEUS PATROCÍNIOS
+   ---------------------------------------------------------------------
+   Estrutura:  CATEGORIA  ->  (SUBCATEGORIAS opcionais)  ->  PATROCÍNIOS
+
+   Uma categoria pode ter patrocínios diretos ("patrocinios") e/ou
+   subcategorias ("subcategorias"), cada uma com os seus patrocínios.
+
+   Campos de cada patrocínio:
+     nome       título da caixa (texto OU caminho de uma imagem, ex.: "imagens/logo.png")
+     alt        nome alternativo da imagem (opcional, só se o nome for imagem)
+     descricao  texto curto (opcional, "" para não aparecer)
+     textoLink  texto do botão do link (personalizável)
+     link       endereço do botão
+     codigo     código de desconto (opcional, "" para não aparecer)
+     nota       etiqueta curta à frente da caixa, ex.: "Novo" ou "Só até ao fim do mês" (opcional)
+     validade   data limite "DD/MM/AAAA" ou "AAAA-MM-DD", ex.: "31/12/2026" (opcional;
+                depois dessa data a caixa fica esbatida e diz "Expirou em ...")
+     cor        cor de destaque (opcional; se faltar usa a da categoria)
+
+   Atenção às vírgulas entre blocos { }, [ ] e entre campos.
+   ===================================================================== */
+const CATEGORIAS = [
+  {
+    nome: "Imagens/Assets-wolf.gif",
+    descricao: "Assets que compartilho com vocês para usarem nos vossos projetos.",
+    cor: "#ffb454",
+    subcategorias: [
+      {
+        nome: "Dezembro 2026",
+        alt: "Assets Wolf",
+        descricao: "Todos os assets que Wolf mostrou em Dezembro 2026",
+        patrocinios: [
+          {
+            nome: "Imagens/katapet.webp",
+            descricao: "Pet com inteligência artificial pro VRChat",
+            textoLink: "Ver loja",
+            link: "https://katapet.com/#inicio",
+            codigo: "BEMVINDO",
+            nota: "10% de desconto",
+            validade: "31/12/2026"
+          },
+          {
+            nome: "Em Breve",
+            descricao: "",
+            textoLink: "",
+            link: "",
+            codigo: ""
+          }
+        ]
+      }
+    ]
+  },
+  // ← cola aqui a próxima categoria
+];
+
+/* =====================================================================
+   3) CÓDIGO DA LISTA (não precisas de mexer daqui para baixo)
+   ===================================================================== */
+const raiz = document.getElementById("conteudo");
+
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt) e.textContent = txt;
+  return e;
+}
+function urlSegura(l) {
+  if (!l) return "";
+  return /^https?:\/\//i.test(l) ? l : "https://" + l.replace(/^\/+/, "");
+}
+
+function ehImagem(v) {
+  return /\.(png|jpe?g|gif|webp|svg|avif)(\?.*)?$/i.test(v || "");
+}
+function nomeDoFicheiro(v) {
+  return String(v).split("/").pop().replace(/\.[^.]+$/, "");
+}
+/* Se o "nome" for um caminho de imagem (ex.: imagens/logo.png) mostra a imagem; senão mostra o texto. */
+function criarTitulo(tag, valor, alt) {
+  if (ehImagem(valor)) {
+    const t = el(tag);
+    const img = document.createElement("img");
+    img.className = "logo";
+    img.src = valor;
+    img.alt = alt || nomeDoFicheiro(valor);
+    img.loading = "lazy";
+    img.addEventListener("error", function () {          // se falhar, tenta o caminho em minúsculas (1 vez)
+      const minusculas = valor.toLowerCase();
+      if (!img.dataset.tentou && minusculas !== valor) { img.dataset.tentou = "1"; img.src = minusculas; }
+    });
+    t.appendChild(img);
+    return t;
+  }
+  return el(tag, null, valor || "");
+}
+
+/* validade em "DD/MM/AAAA" ou "AAAA-MM-DD". Devolve null se estiver vazio/errado. */
+function lerValidade(v) {
+  const s = String(v || "").trim();
+  let a, m, d;
+  let r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);          // 2026-12-31
+  if (r) { a = +r[1]; m = +r[2]; d = +r[3]; }
+  else {
+    r = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);       // 31/12/2026
+    if (!r) return null;
+    d = +r[1]; m = +r[2]; a = +r[3];
+  }
+  const fim = new Date(a, m - 1, d, 23, 59, 59);
+  const dd = String(d).padStart(2, "0"), mm = String(m).padStart(2, "0");
+  return { expirado: new Date() > fim, txt: dd + "/" + mm + "/" + a };
+}
+
+function criarCaixa(p, corCat) {
+  const caixa = el("article", "caixa");
+  const cor = p.cor || corCat;
+  if (cor) caixa.style.setProperty("--cor", cor);
+  caixa.appendChild(criarTitulo("h4", p.nome, p.alt));
+
+  const val = lerValidade(p.validade);
+  if (p.nota || val) {
+    const notas = el("div", "notas");
+    if (p.nota) notas.appendChild(el("span", "nota", p.nota));
+    if (val) {
+      notas.appendChild(el("span", "nota" + (val.expirado ? " expirada" : ""),
+        (val.expirado ? "Expirou em " : "Válido até ") + val.txt));
+      if (val.expirado) caixa.classList.add("expirada");
+    }
+    caixa.appendChild(notas);
+  }
+  if (p.descricao) caixa.appendChild(el("p", null, p.descricao));
+
+  const acoes = el("div", "acoes");
+  if (p.link) {
+    const a = el("a", "botao-link", p.textoLink || "Abrir link");
+    a.href = urlSegura(p.link);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer sponsored";
+    acoes.appendChild(a);
+  }
+  if (p.codigo) {
+    const b = el("button", "codigo", "Código: " + p.codigo);
+    b.type = "button";
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(p.codigo);
+        b.textContent = "Código copiado";
+      } catch (e) {
+        b.textContent = "Copia manualmente: " + p.codigo;
+      }
+      setTimeout(() => { b.textContent = "Código: " + p.codigo; }, 2000);
+    });
+    acoes.appendChild(b);
+  }
+  if (acoes.children.length) caixa.appendChild(acoes);
+  return caixa;
+}
+
+function criarGrelha(lista, cor) {
+  const g = el("div", "grelha");
+  lista.forEach(p => g.appendChild(criarCaixa(p, cor)));
+  return g;
+}
+
+function desenharLista() {
+  raiz.innerHTML = "";
+  const cats = CATEGORIAS;
+  if (!cats.length) {
+    raiz.appendChild(el("div", "vazio", "Ainda não há patrocínios. Adiciona o primeiro na lista CATEGORIAS do código."));
+    return;
+  }
+  cats.forEach(c => {
+    const sec = el("section", "categoria");
+    sec.appendChild(criarTitulo("h2", c.nome, c.alt));
+    if (c.descricao) sec.appendChild(el("p", "cat-desc", c.descricao));
+    if (c.patrocinios && c.patrocinios.length) sec.appendChild(criarGrelha(c.patrocinios, c.cor));
+    (c.subcategorias || []).forEach(s => {
+      const sub = el("div", "subcategoria");
+      sub.appendChild(criarTitulo("h3", s.nome, s.alt));
+      if (s.descricao) sub.appendChild(el("p", "sub-desc", s.descricao));
+      sub.appendChild(criarGrelha(s.patrocinios || [], s.cor || c.cor));
+      sec.appendChild(sub);
+    });
+    raiz.appendChild(sec);
+  });
+}
+desenharLista();
+
+/* ---------- Discord (cabeçalho e rodapé) e direitos autorais ---------- */
+function criarBotaoDiscord() {
+  const a = el("a", "btn-discord");
+  a.href = urlSegura(SITE.discordLink);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  const ic = document.createElement("span");
+  ic.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>';
+  ic.style.display = "inline-flex";
+  a.appendChild(ic);
+  a.appendChild(document.createTextNode(SITE.discordNome + " no Discord"));
+  return a;
+}
+document.getElementById("discord-topo").appendChild(criarBotaoDiscord());
+document.getElementById("discord-rodape").appendChild(criarBotaoDiscord());
+const caixaSociais = document.getElementById("sociais");
+(SITE.sociais || []).forEach(function (r) {
+  if (r.link) {
+    const a = el("a", "social", r.nome);
+    a.href = urlSegura(r.link);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer me";
+    caixaSociais.appendChild(a);
+  } else {
+    const s = el("span", "social sem-link", r.nome);   // sem link: riscado + "Indisponível"
+    s.title = "Brevemeente disponível";
+    s.setAttribute("aria-label", r.nome + " (Em Breve)");
+    caixaSociais.appendChild(s);
+  }
+});
+document.getElementById("direitos").textContent =
+  "© " + new Date().getFullYear() + " " + SITE.autor + ". Todos os direitos reservados. " +
+  "O design, os textos e os assets originais deste site pertencem a " + SITE.autor + ", salvo indicação em contrário. " +
+  "Nomes, marcas e logótipos de parceiros pertencem aos respetivos proprietários.";
+
+/* =====================================================================
+   4) FUNDO: SAKURA, VENTO E PÉTALAS COM FÍSICA
+   ===================================================================== */
+(function () {
+  const cv = document.getElementById("fundo");
+  const ctx = cv.getContext("2d");
+  const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let W = 0, H = 0, dpr = 1, sky, ground;
+  let petals = [], nodes = [], blossoms = [];
+  let mx = -9999, my = -9999, mvx = 0, mvy = 0, lastMt = 0;
+  let time = 0, last = 0, gust = 0, nextGust = 4, wind = 0;
+  const R = CONFIG.raioRato, R0 = R * 0.45;
+  const CORES = ["#ffc9d9", "#ffb3cb", "#ffe1ea", "#f7a1bd"];
+  const FLOR = ["#ffd6e2", "#ffc0d3", "#fff0f5"];
+
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- árvore (ramos com física de mola) ---------- */
+  function buildTree() {
+    nodes = []; blossoms = [];
+    const rnd = rng(11);
+    const s = Math.max(150, Math.min(W * 0.36, 340));
+    const k = s / 300;
+    const ox = W + s * 0.05, oy = s * 0.1;
+
+    function addChain(parent, base, n, len, w0, w1, depth, curve) {
+      let prev = parent;
+      const made = [];
+      for (let i = 0; i < n; i++) {
+        const t = n > 1 ? i / (n - 1) : 0;
+        const node = {
+          parent: prev, ox: ox, oy: oy,
+          base: i === 0 ? base : (rnd() - 0.5) * curve,
+          len: len * (1 - 0.07 * i) * (0.9 + rnd() * 0.2),
+          w: Math.max(1.2, w0 + (w1 - w0) * t),
+          off: 0, vel: 0, abs: 0, x1: 0, y1: 0, x2: 0, y2: 0,
+          depth: depth, i: i, isTip: i === n - 1,
+          sens: 0.7 + depth * 0.5 + i * 0.22,
+          phase: rnd() * 6.28
+        };
+        nodes.push(node); made.push(node); prev = node;
+      }
+      return made;
+    }
+
+    const main = addChain(null, Math.PI * 0.92, 7, s * 0.17, 12 * k, 3 * k, 0, 0.16);
+    main.forEach(function (m, i) {
+      if (i < 1 || i > 5) return;
+      const down = addChain(m, -(0.55 + rnd() * 0.5), 4 + ((rnd() * 2) | 0), s * 0.115, 5 * k, 1.6 * k, 1, 0.35);
+      down.forEach(function (d, j) {
+        if (j === 1 || j === 2) {
+          addChain(d, (rnd() < 0.5 ? 1 : -1) * (0.6 + rnd() * 0.5), 3, s * 0.07, 2.4 * k, 1 * k, 2, 0.4);
+        }
+      });
+      if (i % 2 === 1) addChain(m, 0.5 + rnd() * 0.4, 3, s * 0.09, 4 * k, 1.4 * k, 1, 0.3);
+    });
+
+    nodes.forEach(function (n) {
+      if (n.depth === 0 && n.i < 3) return;
+      const c = n.isTip ? 4 : (n.depth >= 1 ? 2 : 1);
+      for (let j = 0; j < c; j++) {
+        blossoms.push({
+          n: n, dx: (rnd() - 0.5) * 14 * k, dy: (rnd() - 0.5) * 14 * k,
+          r: (5 + rnd() * 3) * Math.max(0.8, k), rot: rnd() * 6.28,
+          tone: (rnd() * 3) | 0, wx: 0, wy: 0
+        });
+      }
+    });
+    updateTree(0, 0);
+  }
+
+  function updateTree(dt, w) {
+    for (let a = 0; a < nodes.length; a++) {
+      const n = nodes[a], p = n.parent;
+      const sx = p ? p.x2 : n.ox, sy = p ? p.y2 : n.oy;
+      let wl = w;
+      const ddx = n.x2 - mx, ddy = n.y2 - my;
+      if (ddx * ddx + ddy * ddy < 2500) wl += Math.max(-1500, Math.min(1500, mvx)) * 0.0015;
+      const tq = -wl * Math.sin(n.abs) * n.sens * 3 +
+                 Math.sin(time * 2.3 + n.phase) * 0.35 * n.sens * (0.5 + Math.abs(w));
+      n.vel += (-18 * n.off - 2.4 * n.vel + tq) * dt;
+      n.off += n.vel * dt;
+      n.off = Math.max(-0.9, Math.min(0.9, n.off));
+      n.abs = (p ? p.abs : 0) + n.base + n.off;
+      n.x1 = sx; n.y1 = sy;
+      n.x2 = sx + Math.cos(n.abs) * n.len;
+      n.y2 = sy + Math.sin(n.abs) * n.len;
+    }
+    for (let b = 0; b < blossoms.length; b++) {
+      const f = blossoms[b];
+      f.wx = f.n.x2 + f.dx; f.wy = f.n.y2 + f.dy;
+    }
+  }
+
+  /* ---------- pétalas ---------- */
+  function spawn(p, inicial) {
+    p.state = 0; p.alpha = 1; p.t = 0;
+    p.s = 5 + Math.random() * 4.5;
+    p.rot = Math.random() * 6.28; p.vr = (Math.random() - 0.5) * 2.5;
+    p.flip = Math.random() * 6.28; p.fs = 1.5 + Math.random() * 3;
+    p.phase = Math.random() * 6.28; p.fq = 1 + Math.random() * 1.5;
+    p.fall = 28 + Math.random() * 40;
+    p.col = CORES[(Math.random() * CORES.length) | 0];
+    p.restY = H - 2 - Math.random() * 14;
+    p.life = 18 + Math.random() * 25;
+    p.vx = 0; p.vy = p.fall * 0.5;
+    if (inicial) {
+      p.x = Math.random() * W; p.y = Math.random() * H;
+    } else if (blossoms.length && Math.random() < 0.55) {
+      const b = blossoms[(Math.random() * blossoms.length) | 0];
+      p.x = b.wx; p.y = b.wy;
+    } else {
+      p.x = Math.random() * W * 1.3; p.y = -10;
+    }
+  }
+
+  function stepPetal(p, dt) {
+    const dx = p.x - mx, dy = p.y - my;
+    const d2 = dx * dx + dy * dy;
+
+    if (p.state === 1) {
+      p.t += dt;
+      if (d2 < R * R * 0.64) {
+        const d = Math.sqrt(d2) || 0.01;
+        p.state = 0;
+        p.vy = -(120 + Math.random() * 160);
+        p.vx = dx / d * 260 + mvx * 0.1;
+        return;
+      }
+      if (p.t > p.life) {
+        p.alpha -= dt * 0.6;
+        if (p.alpha <= 0) spawn(p, false);
+      }
+      return;
+    }
+
+    p.phase += dt * p.fq;
+    const tvx = wind * 75 + Math.sin(p.phase) * 18;
+    p.vx += (tvx - p.vx) * Math.min(1, 1.6 * dt);
+    p.vy += (p.fall + Math.cos(p.phase * 0.8) * 10 - p.vy) * Math.min(1, 1.8 * dt);
+
+    if (d2 < R * R) {
+      const d = Math.sqrt(d2) || 0.01;
+      const f = 1 - d / R;
+      p.vx += dx / d * f * 1400 * dt + mvx * f * 0.012;
+      p.vy += dy / d * f * 1400 * dt + mvy * f * 0.012;
+      if (d < R0) { p.x = mx + dx / d * R0; p.y = my + dy / d * R0; }
+    }
+    p.vx = Math.max(-500, Math.min(500, p.vx));
+    p.vy = Math.max(-500, Math.min(500, p.vy));
+
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.rot += p.vr * dt; p.flip += p.fs * dt;
+
+    if (p.y >= p.restY) { p.state = 1; p.y = p.restY; p.vx = 0; p.vy = 0; p.t = 0; }
+    else if (p.x < -40 || p.x > W + 80) spawn(p, false);
+  }
+
+  function step(dt) {
+    if (time > nextGust) { gust = -(0.9 + Math.random() * 0.9); nextGust = time + 7 + Math.random() * 10; }
+    gust *= Math.exp(-dt * 0.7);
+    wind = (-0.45 + Math.sin(time * 0.37) * 0.45 + Math.sin(time * 1.1 + 1.7) * 0.3 +
+            Math.sin(time * 2.9) * 0.12 + gust) * CONFIG.vento;
+    mvx *= Math.exp(-dt * 6); mvy *= Math.exp(-dt * 6);
+    if (CONFIG.arvore) updateTree(dt, wind);
+    for (let i = 0; i < petals.length; i++) stepPetal(petals[i], dt);
+  }
+
+  /* ---------- desenho ---------- */
+  function drawTree() {
+    ctx.lineCap = "round";
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      ctx.strokeStyle = "#3b2139"; ctx.lineWidth = n.w;
+      ctx.beginPath(); ctx.moveTo(n.x1, n.y1); ctx.lineTo(n.x2, n.y2); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,190,210,.18)"; ctx.lineWidth = Math.max(1, n.w * 0.3);
+      ctx.beginPath(); ctx.moveTo(n.x1 - n.w * 0.15, n.y1 - n.w * 0.15);
+      ctx.lineTo(n.x2 - n.w * 0.15, n.y2 - n.w * 0.15); ctx.stroke();
+    }
+    for (let i = 0; i < blossoms.length; i++) {
+      const b = blossoms[i];
+      ctx.save();
+      ctx.translate(b.wx, b.wy);
+      ctx.rotate(b.rot + b.n.abs * 0.3);
+      ctx.fillStyle = FLOR[b.tone];
+      for (let j = 0; j < 5; j++) {
+        ctx.rotate(Math.PI * 2 / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -b.r * 0.6, b.r * 0.42, b.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#ffcf6b";
+      ctx.beginPath(); ctx.arc(0, 0, b.r * 0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawPetal(p) {
+    const sx = p.state ? 0.8 : 0.3 + 0.7 * Math.abs(Math.cos(p.flip));
+    const s = p.s;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.alpha) * 0.95;
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(sx, 1);
+    ctx.fillStyle = p.col;
+    ctx.beginPath();
+    ctx.moveTo(0, s);
+    ctx.bezierCurveTo(s * 1.0, s * 0.4, s * 0.9, -s * 0.9, s * 0.15, -s * 0.8);
+    ctx.lineTo(0, -s * 0.55);
+    ctx.lineTo(-s * 0.15, -s * 0.8);
+    ctx.bezierCurveTo(-s * 0.9, -s * 0.9, -s * 1.0, s * 0.4, 0, s);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    if (CONFIG.arvore) drawTree();
+    ctx.fillStyle = ground; ctx.fillRect(0, H - 70, W, 70);
+    for (let i = 0; i < petals.length; i++) drawPetal(petals[i]);
+  }
+
+  /* ---------- arranque ---------- */
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#2d2866"); sky.addColorStop(0.55, "#5a3f86"); sky.addColorStop(1, "#7c4b8a");
+    ground = ctx.createLinearGradient(0, H - 70, 0, H);
+    ground.addColorStop(0, "rgba(36,22,52,0)"); ground.addColorStop(1, "rgba(36,22,52,.75)");
+    if (CONFIG.arvore) buildTree();
+    const n = Math.round(Math.min(220, Math.max(70, W / 6.5)) * CONFIG.petalas);
+    while (petals.length < n) { const p = {}; spawn(p, true); petals.push(p); }
+    petals.length = Math.min(petals.length, n);
+    petals.forEach(function (p) {
+      p.restY = H - 2 - Math.random() * 14;
+      if (p.state === 1 || p.y > p.restY) { p.state = 1; p.y = p.restY; }
+    });
+    if (reduzir) {
+      petals.forEach(function (p, i) { if (i % 2 === 0) { p.state = 1; p.y = p.restY; } });
+      draw();
+    }
+  }
+
+  function mover(e) {
+    const t = performance.now();
+    if (mx > -1000) {
+      const dt = Math.max(0.008, (t - lastMt) / 1000);
+      mvx = mvx * 0.5 + Math.max(-2500, Math.min(2500, (e.clientX - mx) / dt)) * 0.5;
+      mvy = mvy * 0.5 + Math.max(-2500, Math.min(2500, (e.clientY - my) / dt)) * 0.5;
+    }
+    mx = e.clientX; my = e.clientY; lastMt = t;
+  }
+  function sair(e) {
+    if (e.type === "pointerleave" || e.pointerType === "touch") { mx = -9999; my = -9999; }
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, ((now - last) / 1000) || 0.016);
+    last = now; time += dt;
+    step(dt); draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (!reduzir) {
+    window.addEventListener("pointermove", mover, { passive: true });
+    window.addEventListener("pointerdown", mover, { passive: true });
+    window.addEventListener("pointerup", sair);
+    window.addEventListener("pointercancel", sair);
+    document.documentElement.addEventListener("pointerleave", sair);
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
